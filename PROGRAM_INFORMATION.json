@@ -1,0 +1,191 @@
+{
+  "product_name": "Sunrise PDF Editor",
+  "product_version": "4.6.3",
+  "publisher": "Sunrise Group",
+  "product_id": "SUNRISE-PDF-EDITOR-WIN-DESKTOP",
+  "primary_executable": "Sunrise_PDF_Editor.exe",
+  "updater_executable": "SunrisePDFEditorUpdater.exe",
+  "native_render_host_executable": "SunriseRenderHost.exe",
+  "installer_name": "Sunrise_PDF_Editor_Setup_v4_6_3.exe",
+  "support_email": "ceo_k_sunrise@gmail.com",
+  "repository": "https://github.com/Peter-msk/Sunrise-PDF-Editor",
+  "runtime_policy": "NO_POWERSHELL_NO_RUNTIME_REGISTRY",
+  "security_profile": "ENTERPRISE_SAFE_UPDATE_POLICY",
+  "network_policy": {
+    "telemetry": false,
+    "advertising": false,
+    "credential_collection": false,
+    "update_manifest_check": "User-visible update/notice lookup only"
+  },
+  "program_purpose": "Windows desktop PDF editor with Sunrise Control v1 startup/update policy gating, mandatory two-outcome update UX, Professional Blue Light workspace, Office Compact Solid packaged command icons, dual PDFium native backends, heavy-vector On-Map cache/Atlas/bounded-prefetch acceleration, Secure Direct-Read, centralized render-task ownership, corporate-safe release verification, and commercial evidence gates.",
+  "ahnlab_submission_note": "If a cloud reputation or unauthorized-program warning is triggered, submit the installer, main executable, updater executable, native render host, native in-process render core DLL, hashes, and this program information as a false-positive/allowlist review request.",
+  "installer_version_info": {
+    "installer_executable": "Sunrise_PDF_Editor_Setup_v4_6_3.exe",
+    "company_name": "Sunrise Group",
+    "file_description": "Sunrise PDF Editor Installer",
+    "product_name": "Sunrise PDF Editor",
+    "file_version": "4.6.3.0",
+    "product_version": "4.6.3.0",
+    "original_file_name": "Sunrise_PDF_Editor_Setup_v4_6_3.exe",
+    "inno_setup_directives": [
+      "VersionInfoVersion",
+      "VersionInfoCompany",
+      "VersionInfoDescription",
+      "VersionInfoProductName",
+      "VersionInfoProductVersion",
+      "VersionInfoTextVersion",
+      "VersionInfoProductTextVersion",
+      "VersionInfoOriginalFileName"
+    ]
+  },
+  "code_signing": {
+    "publisher": "Sunrise Group",
+    "technology": "Windows Authenticode",
+    "current_policy": "SIGNED_RELEASE_REQUIRED",
+    "required_release_targets": [
+      "Sunrise_PDF_Editor.exe",
+      "SunrisePDFEditorUpdater.exe",
+      "Sunrise_PDF_Editor_Setup_v4_6_3.exe"
+    ],
+    "default_build_mode": "signed",
+    "official_certificate_environment": [
+      "SUNRISE_SIGN_PFX_PATH + SUNRISE_SIGN_PFX_PASSWORD",
+      "SUNRISE_SIGN_THUMBPRINT",
+      "SUNRISE_SIGN_SUBJECT",
+      "default auto mode creates/reuses internal self-signed certificate with no certificate preparation step"
+    ],
+    "development_self_signed_subject": "CN=Sunrise Group PDF Editor Self-Signed Code Signing (automatically created in CurrentUser/My if missing; reused on later builds)",
+    "unsigned_build_policy": "Only explicit /unsigned-dev development builds; must not be published as official release.",
+    "private_key_embedded": false,
+    "release_build_mode": "signed",
+    "build_and_verify_tool": "Windows SDK SignTool via build_tools/code_signing.py",
+    "support_signing_targets": [
+      "render_host/SunriseRenderHost.exe",
+      "render_host/SunriseRenderCore.dll"
+    ],
+    "internal_self_signed_creation": "certreq.exe -user -new (RequestType=Cert, nonexportable private key), Windows CurrentUser/My reuse, certutil.exe -user -store verification, signtool.exe sign /sha1",
+    "external_distribution_note": "Internal self-signed certificate is not public CA trust or external commercial signing evidence"
+  },
+  "release_code": "V461_CAPTURE_STYLE_SIGNED_UPDATER",
+  "secure_storage_compatibility": {
+    "mode": "SECURE_DIRECT_READ",
+    "normal_onmap_fast_path_preserved": true,
+    "protected_original_opened_by": "policy-authorized application process, read-only; access depends on company security policy",
+    "protected_pdf_temp_copy": false,
+    "worker_document_transport": "named read-only shared memory",
+    "secure_pdf_autosave_to_local_appdata": false,
+    "save_policy": "explicit Save As to a policy-permitted destination",
+    "dlp_bypass": false,
+    "administrator_allowlist_required_when_policy_denies_application": true
+  },
+  "native_render_core_library": "SunriseRenderCore.dll",
+  "native_render_backends": {
+    "normal_default": "out_of_process_host",
+    "secure_default": "in_process_core",
+    "in_process_library": "render_host/SunriseRenderCore.dll",
+    "out_of_process_executable": "render_host/SunriseRenderHost.exe",
+    "common_engine": "PDFium",
+    "automatic_single_failover": true,
+    "hard_native_crash_isolation": "out-of-process backend only",
+    "architecture": "x64 application, x64 helper and x64 DLL must match"
+  },
+  "ui_profile": {
+    "current_ui_contract": "Professional Blue Light + Office Compact Solid",
+    "shell": "Professional Blue Light",
+    "workspace_background": "#F2F5F8",
+    "panel_surface": "#FFFFFF",
+    "ribbon_surface": "#EAF0F5 / #F7F9FB",
+    "primary": "#1F6F9F",
+    "brand_accent": "#E58A18 limited branding only",
+    "icon_theme": "Office Compact Solid packaged SVG assets",
+    "icon_states": "default charcoal / hover blue / selected blue / disabled gray",
+    "file_dialog": "native Windows Explorer/Notepad-style dialog; direct address/path typing and copy/paste available",
+    "dialogs": "bright Qt popup palette with explicit combo/list selected-state contrast",
+    "ribbon_height_px": 176,
+    "action_binding": "existing QAction single source",
+    "default_window": "1440x900",
+    "minimum_window": "1180x720",
+    "responsive_dpi": "Windows 100% / 125% / 150% final visual gate",
+    "ribbon_button_width_px": "92-156 adaptive",
+    "ribbon_label_policy": "complete QAction text, up to 3 lines, custom TextDontClip paint, no ellipsis",
+    "ribbon_action_ownership": "one specialist ribbon owner per QAction; contextual secondary routes preserved",
+    "style_ownership": "card/menu/group scoped QSS modules; the shell foundation is main-window scoped, dialogs own only dialog controls, and page panel, inspector, ribbon, workspace, command shell and shared command menus are isolated by owner",
+    "layout_ownership": "page navigation, left navigation/support, and right inspector built by independent layout section builders",
+    "page_delete_interaction": "Delete key only while page thumbnail list has focus; single/multi selection confirmation required; original PDF overwrite prohibited"
+  },
+  "onmap_performance_profile": {
+    "baseline": "Current heavy On-Map responsiveness and native fail-closed preserved",
+    "heavy_profile": "vector_ocg_heavy_onmap",
+    "classification": "confirmed On-Map, 1-3 pages, 8+ OCG, 40 MiB+, large canvas",
+    "phase_1": "near-zoom cached tile placeholder plus exact latest-wins native render",
+    "phase_2": "idle validated layer atlas with automatic native fallback",
+    "phase_3": "one-direction idle prefetch, cache-only result, optional safe GPU composition",
+    "standard_pdf_isolation": true,
+    "secure_derivative_cache": false
+  },
+  "windows_release_certification": {
+    "mode": "fail_closed_post_build",
+    "automatic_for_release": true,
+    "position": "after final Authenticode verification and installer signing; before release metadata and AhnLab artifacts",
+    "main_executable_smoke": "exact PyInstaller onedir Sunrise_PDF_Editor.exe launches offline isolated MainWindow, opens generated 2-page Unicode-path PDF, renders first page, navigates, zooms, and fit-page",
+    "updater_smoke": "exact PyInstaller onefile SunrisePDFEditorUpdater.exe --self-test",
+    "pe_file_version": "4.6.3.0 required on final main/updater/installer artifacts",
+    "signature_policy": "consume the existing centralized signing report; do not re-run Authenticode verification",
+    "report": "out/WINDOWS_RELEASE_CERTIFICATION_v4_6_3.json",
+    "standalone_command": "WINDOWS_RELEASE_CERTIFY.cmd"
+  },
+  "commercial_readiness_certification": {
+    "mode": "explicit_sale_candidate_gate",
+    "build_flag": "/commercial-certify",
+    "required_external_inputs": [
+      "SPE_COMMERCIAL_CORPUS_DIR",
+      "SPE_PREVIOUS_INSTALLER",
+      "SPE_FIELD_STABILITY_LEDGER",
+      "SPE_CERT_ISOLATED_WINDOWS=1"
+    ],
+    "default_packaged_soak_seconds": 1800,
+    "field_corpus_minimums": {
+      "pdf_documents": 10,
+      "heavy_onmap_documents": 5,
+      "distinct_onmap_identities": 5,
+      "distinct_layer_signatures": 3
+    },
+    "upgrade_rollback": "previous official Inno installer -> candidate installer -> candidate packaged smoke -> previous installer reinstall; user settings hash preserved",
+    "policy_note": "Installed-product rollback remains installer-owned; no second runtime patch/health-marker rollback engine is introduced.",
+    "report": "out/COMMERCIAL_RELEASE_CERTIFICATION_v4_6_3.json",
+    "field_stability": "30-day observation span, >=15 active days, >=20 clean sessions, >=20 hours uptime, <=1 unclean session; privacy-minimal local ledger only"
+  },
+  "ux_performance_profile": {
+    "navigation_refresh": "visible/explicit panel only with document-generation cache; manual refresh forces rescan",
+    "thumbnail_refresh": "heavy-document classification once per document; deletion updates rows incrementally; rotation rerenders affected thumbnails only",
+    "layer_panel_refresh": "unchanged layer-tree fingerprints preserve rows, expansion and selection; explicit refresh alone re-queries layer metadata",
+    "zoom_input": "speed-first immediate zoom avoids redundant 60 FPS target-to-target frames; scroll-anchor correction is coalesced per event turn",
+    "tab_title_refresh": "dirty-state changes update active tab title without rebuilding all document tabs",
+    "qualification": "SOURCE_VALIDATED; WINDOWS_DYNAMIC_PENDING"
+  },
+  "qualification_status": {
+    "source_validated": "PASS",
+    "package_validated": "PASS",
+    "windows_dynamic_validated": "PENDING",
+    "commercial_release_approved": "PENDING"
+  },
+  "update_delivery": {
+    "updater_engine": "signed-exe-only-v4.6.3",
+    "package_kind": "installer",
+    "manifest_schema_version": "1.1",
+    "manifest_checksum": "sha256",
+    "mandatory_new_version_decision": "update_or_exit",
+    "remote_control_change": "none; update=block is owner-configured",
+    "offline_no_cache": "operation=allow/update=block",
+    "manifest_urls_user_visible": false
+  },
+  "sunrise_group_folder_contract": {
+    "group_folder": "Sunrise Group",
+    "installed_executable_root": "%ProgramFiles%\\\\Sunrise Group\\\\Sunrise PDF Editor",
+    "portable_executable_root": "%LOCALAPPDATA%\\\\Programs\\\\Sunrise Group\\\\Sunrise PDF Editor",
+    "user_data_root": "%LOCALAPPDATA%\\\\Sunrise Group\\\\Sunrise PDF Editor",
+    "legacy_user_data_root": "%LOCALAPPDATA%\\\\Sunrise\\\\Sunrise PDF Editor",
+    "migration": "copy existing legacy data without overwrite, retain originals; never automatically uninstall previous 32-bit app",
+    "scope": "PDF Editor only; other Sunrise products require their own source changes"
+  }
+}
